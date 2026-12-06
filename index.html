@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Access the L-45 lathe machine manual, operating procedures, risk assessment, and maintenance inspection report.">
+  <title>L-45 Lathe Machine | Technical Library</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf2ef;
+      --muted: #a7b3ae;
+      --accent: #e6a84b;
+      --panel: rgba(17, 25, 27, .88);
+      --line: rgba(229, 239, 233, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: #101619;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("https://raw.githubusercontent.com/Abdul-HSE01/L-45-Lathe-Machine/main/WhatsApp%20Image%202026-10-08%20at%205.04.27%20PM.jpeg") center 48% / cover no-repeat;
+      filter: saturate(.62);
+      transform: scale(1.02);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, rgba(8, 14, 16, .94) 0%, rgba(8, 14, 16, .78) 48%, rgba(8, 14, 16, .62) 100%);
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(9, 15, 17, .58); backdrop-filter: blur(14px); }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(230,168,75,.55); border-radius: 11px; color: var(--accent); font-size: 15px; }
+    .top-label { color: var(--muted); font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; }
+    main { padding: 64px 0 76px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+    h1 { max-width: 760px; margin: 15px 0 14px; font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.03; letter-spacing: -.055em; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 620px; margin: 0; color: #c1cbc6; font-size: 1.08rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 27px 0 43px; }
+    .stat { border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; color: #d3ddd7; background: rgba(11,17,19,.48); font-size: .82rem; }
+    .stat strong { color: var(--accent); margin-right: 5px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+    h2 { margin: 0; font-size: 1.27rem; letter-spacing: -.02em; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .library { display: grid; grid-template-columns: minmax(270px, .75fr) minmax(0, 1.5fr); gap: 18px; align-items: stretch; }
+    .panel { border: 1px solid var(--line); border-radius: 17px; background: var(--panel); box-shadow: 0 22px 70px rgba(0,0,0,.24); backdrop-filter: blur(18px); overflow: hidden; }
+    .document-list { padding: 9px; }
+    .doc-button { width: 100%; display: flex; align-items: flex-start; gap: 13px; padding: 15px 13px; border: 1px solid transparent; border-radius: 11px; color: var(--ink); background: transparent; text-align: left; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .doc-button:hover { background: rgba(255,255,255,.055); transform: translateY(-1px); }
+    .doc-button.active { border-color: rgba(230,168,75,.38); background: rgba(230,168,75,.09); }
+    .pdf-icon { flex: 0 0 36px; width: 36px; height: 40px; display: grid; place-items: center; border-radius: 8px; color: var(--accent); background: rgba(230,168,75,.12); font-size: .66rem; font-weight: 800; letter-spacing: .02em; }
+    .doc-info { min-width: 0; }
+    .doc-title { display: block; font-size: .91rem; font-weight: 650; line-height: 1.35; }
+    .doc-meta { display: block; margin-top: 5px; color: var(--muted); font-size: .78rem; }
+    .viewer { display: flex; flex-direction: column; min-height: 540px; }
+    .viewer-bar { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+    .viewer-title { min-width: 0; overflow: hidden; color: #dce5df; font-size: .88rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .open-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: .82rem; font-weight: 700; text-decoration: none; }
+    .open-link:hover { color: #ffd18b; }
+    .pdf-frame { width: 100%; flex: 1; min-height: 480px; border: 0; background: #e8e8e8; }
+    .viewer-note { padding: 10px 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .viewer-note a { color: #f0c27d; }
+    footer { padding: 18px 0 27px; color: rgba(210,221,214,.66); font-size: .78rem; }
+    footer .shell { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 17px; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 600px); }
+      main { padding-top: 45px; }
+      .library { grid-template-columns: 1fr; }
+      .document-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .doc-button { padding: 12px 9px; gap: 9px; }
+      .pdf-icon { flex-basis: 31px; width: 31px; height: 36px; }
+      .doc-title { font-size: .82rem; }
+      .viewer { min-height: 500px; }
+      .pdf-frame { min-height: 440px; }
+    }
+    @media (max-width: 420px) {
+      .top-label { display: none; }
+      .document-list { grid-template-columns: 1fr; }
+      .viewer-bar { padding-inline: 12px; }
+      footer .shell { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="#top" aria-label="L-45 Lathe Machine home">
+        <span class="brand-mark" aria-hidden="true">L45</span>
+        <span>L-45 <span style="color:#a7b3ae;font-weight:550">Lathe Machine</span></span>
+      </a>
+      <span class="top-label">Technical document library</span>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <div class="eyebrow">Machine documentation</div>
+    <h1>Precision starts<br>with <span>preparation.</span></h1>
+    <p class="intro">A central library for the L-45 lathe machine: operating guidance, safety documentation, and maintenance records, all in one place.</p>
+    <div class="stats" aria-label="Library information">
+      <span class="stat"><strong>04</strong> technical documents</span>
+      <span class="stat">L-45 HMT lathe</span>
+      <span class="stat">PDF viewer included</span>
+    </div>
+
+    <section aria-labelledby="library-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="library-heading">Document library</h2>
+          <p>Select a document to preview it here.</p>
+        </div>
+      </div>
+      <div class="library">
+        <nav class="panel document-list" aria-label="PDF documents">
+          <button class="doc-button active" type="button" data-pdf="L45-HMT%20Lathe%20Machine%20%20Manual.pdf" data-title="L45-HMT Lathe Machine Manual" aria-pressed="true">
+            <span class="pdf-icon" aria-hidden="true">PDF</span>
+            <span class="doc-info"><span class="doc-title">L45-HMT Lathe Machine Manual</span><span class="doc-meta">Machine reference guide</span></span>
+          </button>
+          <button class="doc-button" type="button" data-pdf="MOP%20for%20Lathe%20Machine%20Operations.pdf" data-title="MOP for Lathe Machine Operations" aria-pressed="false">
+            <span class="pdf-icon" aria-hidden="true">PDF</span>
+            <span class="doc-info"><span class="doc-title">MOP for Lathe Machine Operations</span><span class="doc-meta">Method of procedure</span></span>
+          </button>
+          <button class="doc-button" type="button" data-pdf="Preventive%20Maintenance%20Inspection%20Report.pdf" data-title="Preventive Maintenance Inspection Report" aria-pressed="false">
+            <span class="pdf-icon" aria-hidden="true">PDF</span>
+            <span class="doc-info"><span class="doc-title">Preventive Maintenance Inspection Report</span><span class="doc-meta">Inspection and maintenance</span></span>
+          </button>
+          <button class="doc-button" type="button" data-pdf="RA%20-%20Lathe%20Machine.pdf" data-title="Risk Assessment — Lathe Machine" aria-pressed="false">
+            <span class="pdf-icon" aria-hidden="true">PDF</span>
+            <span class="doc-info"><span class="doc-title">RA — Lathe Machine</span><span class="doc-meta">Risk assessment</span></span>
+          </button>
+        </nav>
+
+        <div class="panel viewer">
+          <div class="viewer-bar">
+            <div class="viewer-title" id="viewer-title">L45-HMT Lathe Machine Manual</div>
+            <a class="open-link" id="open-pdf" href="https://raw.githubusercontent.com/Abdul-HSE01/L-45-Lathe-Machine/main/L45-HMT%20Lathe%20Machine%20%20Manual.pdf" target="_blank" rel="noopener noreferrer">Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe class="pdf-frame" id="pdf-frame" title="PDF preview: L45-HMT Lathe Machine Manual" src="https://raw.githubusercontent.com/Abdul-HSE01/L-45-Lathe-Machine/main/L45-HMT%20Lathe%20Machine%20%20Manual.pdf#view=FitH"></iframe>
+          <div class="viewer-note">If the preview does not load in your browser, <a id="fallback-link" href="https://raw.githubusercontent.com/Abdul-HSE01/L-45-Lathe-Machine/main/L45-HMT%20Lathe%20Machine%20%20Manual.pdf" target="_blank" rel="noopener noreferrer">open the PDF directly</a>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell"><span>L-45 Lathe Machine · Technical Library</span><span>Use approved procedures and follow site safety requirements.</span></div></footer>
+
+  <script>
+    const base = 'https://raw.githubusercontent.com/Abdul-HSE01/L-45-Lathe-Machine/main/';
+    const frame = document.getElementById('pdf-frame');
+    const title = document.getElementById('viewer-title');
+    const openLink = document.getElementById('open-pdf');
+    const fallbackLink = document.getElementById('fallback-link');
+
+    document.querySelectorAll('.doc-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const url = base + button.dataset.pdf;
+        const name = button.dataset.title;
+        frame.src = url + '#view=FitH';
+        frame.title = 'PDF preview: ' + name;
+        title.textContent = name;
+        openLink.href = url;
+        fallbackLink.href = url;
+        document.querySelectorAll('.doc-button').forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
